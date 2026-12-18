@@ -1,6 +1,7 @@
 package com.beatmatch.server.service;
 
 import com.beatmatch.server.classes.DeckInfo;
+import com.beatmatch.server.classes.SnapShot;
 
 
 public class SyncEvaluator {
@@ -24,6 +25,20 @@ public class SyncEvaluator {
         double beatPhase = (timeSinceFirstBeat % beatDurationMs) / beatDurationMs;
         
         return beatPhase;
+    }
+
+    public double BeatDifference(SnapShot snap, DeckInfo deckA, DeckInfo deckB) {
+        double difference = beatPhase(snap.posA, deckA) - beatPhase(snap.posB, deckB);
+
+        if(difference > 0.5)
+            difference -= 1;
+        else if(difference < -0.5)
+            difference += 1;
+
+        double actualBeatA = 60000 / (snap.bpmA);
+        double actualBeatB = 60000 / (snap.bpmB);
+
+        return difference * (actualBeatA + actualBeatB) / 2;
     }
 }
 
