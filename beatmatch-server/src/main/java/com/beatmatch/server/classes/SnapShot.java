@@ -8,10 +8,10 @@ public class SnapShot {
     public double rateB;
     public boolean playA;
     public boolean playB;
-    public int bpmA;
-    public int bpmB;
+    public double bpmA;
+    public double bpmB;
 
-    public SnapShot(long timeMark, double posA, double posB, double rateA, double rateB, boolean playA, boolean playB, int bpmA, int bpmB) {
+    public SnapShot(long timeMark, double posA, double posB, double rateA, double rateB, boolean playA, boolean playB, double bpmA, double bpmB) {
         this.timeMark = timeMark;
         this.posA = posA;
         this.posB = posB;
@@ -79,19 +79,19 @@ public class SnapShot {
         this.playB = playB;
     }
 
-    public int getBpmA() {
+    public double getBpmA() {
         return bpmA;
     }
 
-    public void setBpmA(int bpmA) {
+    public void setBpmA(double bpmA) {
         this.bpmA = bpmA;
     }
 
-    public int getBpmB() {
+    public double getBpmB() {
         return bpmB;
     }
 
-    public void setBpmB(int bpmB) {
+    public void setBpmB(double bpmB) {
         this.bpmB = bpmB;
     }
 }
