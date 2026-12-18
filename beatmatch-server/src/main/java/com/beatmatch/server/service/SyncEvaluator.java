@@ -27,7 +27,7 @@ public class SyncEvaluator {
         double timeSinceFirstBeat = positionMs - firstBeatMs;
         
         // Calculate the beat phase as a value between 0 and 1
-        double beatPhase = (timeSinceFirstBeat % beatDurationMs) / beatDurationMs;
+        double beatPhase = ((timeSinceFirstBeat % beatDurationMs) + beatDurationMs) % beatDurationMs / beatDurationMs;
         
         return beatPhase;
     }
