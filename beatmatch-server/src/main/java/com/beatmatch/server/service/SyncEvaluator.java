@@ -4,6 +4,7 @@ import com.beatmatch.server.classes.DeckInfo;
 import com.beatmatch.server.classes.EvaluationResult;
 import com.beatmatch.server.classes.SessionRequest;
 import com.beatmatch.server.classes.SnapShot;
+import com.beatmatch.server.exception.InvalidSessionException;
 
 
 public class SyncEvaluator {
@@ -47,13 +48,13 @@ public class SyncEvaluator {
 
     public EvaluationResult EvaluateAttempt(SessionRequest session){
         if(session.sampleIntervalMs != 100)
-            return -1; //later change to throw exception
+            throw new InvalidSessionException("Invalid sample interval");
 
         if(session.deckA.originalBpm < 60 || session.deckA.originalBpm > 200)
-            return -1; //later change to throw exception
+            throw new InvalidSessionException("Invalid BPM for deck A");
 
         if(session.deckB.originalBpm < 60 || session.deckB.originalBpm > 200)
-            return -1; //later change to throw exception
+            throw new InvalidSessionException("Invalid BPM for deck B");
 
         double sumAbs = 0; //Stores the sum of all absolute beat offsets
         double sumSigned = 0; //Stores the actual signed offsets
@@ -61,8 +62,8 @@ public class SyncEvaluator {
 
         for(SnapShot snap : session.snapShots){
             if(snap.rateA < 0.9 || snap.rateA > 1.1 || snap.rateB < 0.9 || snap.rateB > 1.1)
-                return -1; //later change to throw exception
-            
+                throw new InvalidSessionException("Invalid playback rate");
+
             if(snap.playA && snap.playB){
                 double offset = BeatDifference(snap, session.deckA, session.deckB);
                 
@@ -73,7 +74,7 @@ public class SyncEvaluator {
         }
 
         if(frames < MIN_VALID)
-            return -1; //later change to throw exception
+            throw new InvalidSessionException("Not enough valid snapshots");
 
         double meanAbs = sumAbs / frames;        //measures accuracy              
         double meanSigned = sumSigned / frames; //measures which deck tends to be ahead
