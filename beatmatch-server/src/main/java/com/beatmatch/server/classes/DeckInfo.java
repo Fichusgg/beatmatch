@@ -10,4 +10,28 @@ public class DeckInfo {
         this.originalBpm = originalBpm;
         this.firstBeatMs = firstBeatMs;
     }
+
+    public String getTrackName() {
+        return trackName;
+    }
+
+    public void setTrackName(String trackName) {
+        this.trackName = trackName;
+    }
+
+    public double getOriginalBpm() {
+        return originalBpm;
+    }
+
+    public void setOriginalBpm(double originalBpm) {
+        this.originalBpm = originalBpm;
+    }
+
+    public int getFirstBeatMs() {
+        return firstBeatMs;
+    }
+
+    public void setFirstBeatMs(int firstBeatMs) {
+        this.firstBeatMs = firstBeatMs;
+    }
 }
